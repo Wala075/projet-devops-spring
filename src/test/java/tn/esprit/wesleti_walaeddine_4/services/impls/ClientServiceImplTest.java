@@ -58,13 +58,16 @@ class ClientServiceImplTest {
 
     @Test
     void create_refuseUnNomVide() {
-        assertThrows(IllegalArgumentException.class, () -> service.create(client(" ", "a@mail.com")));
-        assertThrows(IllegalArgumentException.class, () -> service.create(client(null, "a@mail.com")));
+        Client invalide1 = client(" ", "a@mail.com");
+        assertThrows(IllegalArgumentException.class, () -> service.create(invalide1));
+        Client invalide2 = client(null, "a@mail.com");
+        assertThrows(IllegalArgumentException.class, () -> service.create(invalide2));
     }
 
     @Test
     void create_refuseUnEmailVide() {
-        assertThrows(IllegalArgumentException.class, () -> service.create(client("Ben Ali", "")));
+        Client invalide3 = client("Ben Ali", "");
+        assertThrows(IllegalArgumentException.class, () -> service.create(invalide3));
     }
 
     @Test
@@ -115,7 +118,8 @@ class ClientServiceImplTest {
     void update_refuseDesDonneesInvalides() {
         when(repository.findById(1L)).thenReturn(Optional.of(new Client()));
 
-        assertThrows(IllegalArgumentException.class, () -> service.update(1L, client("", "a@mail.com")));
+        Client invalide4 = client("", "a@mail.com");
+        assertThrows(IllegalArgumentException.class, () -> service.update(1L, invalide4));
         verify(repository, never()).save(any());
     }
 

@@ -61,7 +61,8 @@ class ContratServiceImplTest {
 
     @Test
     void create_refuseUnMontantNegatif() {
-        assertThrows(IllegalArgumentException.class, () -> service.create(contrat("-1")));
+        Contrat invalide1 = contrat("-1");
+        assertThrows(IllegalArgumentException.class, () -> service.create(invalide1));
         verify(repository, never()).save(any());
     }
 

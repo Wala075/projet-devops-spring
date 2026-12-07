@@ -54,8 +54,10 @@ class AgenceServiceImplTest {
 
     @Test
     void create_refuseUnNomVide() {
-        assertThrows(IllegalArgumentException.class, () -> service.create(agence(null)));
-        assertThrows(IllegalArgumentException.class, () -> service.create(agence("  ")));
+        Agence invalide1 = agence(null);
+        assertThrows(IllegalArgumentException.class, () -> service.create(invalide1));
+        Agence invalide2 = agence("  ");
+        assertThrows(IllegalArgumentException.class, () -> service.create(invalide2));
     }
 
     @Test

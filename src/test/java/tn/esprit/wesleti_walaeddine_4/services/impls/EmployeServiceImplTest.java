@@ -56,9 +56,12 @@ class EmployeServiceImplTest {
 
     @Test
     void create_refuseLesChampsObligatoiresManquants() {
-        assertThrows(IllegalArgumentException.class, () -> service.create(employe("", "Sami", RoleEmploye.AGENT)));
-        assertThrows(IllegalArgumentException.class, () -> service.create(employe("Ben", null, RoleEmploye.AGENT)));
-        assertThrows(IllegalArgumentException.class, () -> service.create(employe("Ben", "Sami", null)));
+        Employe invalide1 = employe("", "Sami", RoleEmploye.AGENT);
+        assertThrows(IllegalArgumentException.class, () -> service.create(invalide1));
+        Employe invalide2 = employe("Ben", null, RoleEmploye.AGENT);
+        assertThrows(IllegalArgumentException.class, () -> service.create(invalide2));
+        Employe invalide3 = employe("Ben", "Sami", null);
+        assertThrows(IllegalArgumentException.class, () -> service.create(invalide3));
         verify(repository, never()).save(any());
     }
 

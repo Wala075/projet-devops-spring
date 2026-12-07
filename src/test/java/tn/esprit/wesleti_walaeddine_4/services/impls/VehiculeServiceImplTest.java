@@ -70,7 +70,8 @@ class VehiculeServiceImplTest {
         avecId.setIdVehicule(1L);
 
         assertThrows(IllegalArgumentException.class, () -> service.create(avecId));
-        assertThrows(IllegalArgumentException.class, () -> service.create(vehicule("-5")));
+        Vehicule invalide1 = vehicule("-5");
+        assertThrows(IllegalArgumentException.class, () -> service.create(invalide1));
         verify(repository, never()).save(any());
     }
 

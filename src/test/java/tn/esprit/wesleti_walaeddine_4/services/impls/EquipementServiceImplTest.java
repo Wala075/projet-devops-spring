@@ -49,7 +49,8 @@ class EquipementServiceImplTest {
         avecId.setIdEquipement(1L);
 
         assertThrows(IllegalArgumentException.class, () -> service.create(avecId));
-        assertThrows(IllegalArgumentException.class, () -> service.create(equipement(" ")));
+        Equipement invalide1 = equipement(" ");
+        assertThrows(IllegalArgumentException.class, () -> service.create(invalide1));
         verify(repository, never()).save(any());
     }
 
