@@ -47,7 +47,6 @@ public class VehiculeRestController {
     }
 
 
-    // Affecter : PUT /api/vehicules/{idVehicule}/agences/{idAgence}
     @PutMapping("{idVehicule}/agences/{idAgence}")
     public Vehicule assignToAgence(@PathVariable("idVehicule") Long idVehicule, @PathVariable("idAgence") Long idAgence) {
         return vehiculeService.assignToAgence(idVehicule, idAgence);
@@ -57,7 +56,6 @@ public class VehiculeRestController {
     public Vehicule assignToEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return vehiculeService.assignToEquipement(idVehicule, idEquipement);
     }
-    // Desaffecter : PUT /api/vehicules/unassignToAgence/{idVehicule}/{idAgence}
     @PutMapping("unassignToAgence/{idVehicule}/{idAgence}")
     public Vehicule unassignToAgence(@PathVariable("idVehicule") Long idVehicule, @PathVariable("idAgence") Long idAgence) {
         return vehiculeService.unassignToAgence(idVehicule, idAgence);
