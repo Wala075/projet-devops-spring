@@ -1,0 +1,9 @@
+header { background:#1f3a5f; color:#fff; padding:12px 20px; font-family:sans-serif; }
+nav button { margin:4px; padding:6px 12px; border:0; border-radius:4px; cursor:pointer; }
+nav button.active { background:#f5a623; font-weight:bold; }
+main { padding:20px; font-family:sans-serif; }
+table { border-collapse:collapse; width:100%; }
+th, td { border:1px solid #ccc; padding:6px 10px; text-align:left; }
+th { background:#eef; }
+textarea { width:60%; font-family:monospace; }
+.err { color:#b00; } .del { background:#d9534f; color:#fff; border:0; padding:4px 8px; border-radius:4px; cursor:pointer; }

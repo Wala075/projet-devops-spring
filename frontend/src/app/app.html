@@ -1,5 +1,32 @@
-<h1>Projet DevOps - Frontend</h1>
-@if (error()) {
-  <p>Erreur : {{ error() }}</p>
-}
-<pre>{{ data() | json }}</pre>
+<header>
+  <h1>Location de véhicules - Projet DevOps</h1>
+  <nav>
+    @for (r of resources; track r) {
+      <button [class.active]="r === current()" (click)="select(r)">{{ r }}</button>
+    }
+  </nav>
+</header>
+
+<main>
+  @if (error()) { <p class="err">Erreur : {{ error() }}</p> }
+
+  <h2>{{ current() }} ({{ rows().length }})</h2>
+  <table>
+    <thead>
+      <tr>@for (c of columns(); track c) { <th>{{ c }}</th> }<th></th></tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track $index) {
+        <tr>
+          @for (c of columns(); track c) { <td>{{ cell(row[c]) }}</td> }
+          <td><button class="del" (click)="remove(row)">Supprimer</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  @if (rows().length === 0) { <p>Aucune donnée. Ajoutez un élément ci-dessous.</p> }
+
+  <h3>Ajouter (JSON)</h3>
+  <textarea [(ngModel)]="newJson" rows="5"></textarea><br>
+  <button (click)="add()">Ajouter</button>
+</main>
