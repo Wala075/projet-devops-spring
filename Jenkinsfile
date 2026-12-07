@@ -44,7 +44,7 @@ pipeline {
                         -Dsonar.host.url=http://localhost:9000 \
                         -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
                         -Dsonar.coverage.exclusions=**/domaine/**,**/*Application.java \
-                        -Dsonar.token=$SONAR_TOKEN'''
+                        -Dsonar.token=$SONAR_TOKEN -Dsonar.qualitygate.wait=true'''
                 }
             }
         }
